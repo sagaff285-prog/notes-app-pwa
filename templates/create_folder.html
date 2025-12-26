@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Create New Folder - Notes App{% endblock %}
+
+{% block content %}
+    <h1>Create New Folder</h1>
+    
+    <form method="POST" action="/create-folder" style="max-width: 500px; margin: 2rem 0;">
+        <div style="margin-bottom: 1.5rem;">
+            <label for="folder_name" style="display: block; margin-bottom: 0.5rem; font-weight: bold;">Folder Name:</label>
+            <input type="text" id="folder_name" name="folder_name" required placeholder="Enter folder name">
+            <p style="font-size: 0.875rem; color: #666; margin-top: 0.5rem;">
+                Folders will be created in ~/notes-app/notes/ as actual directories.
+            </p>
+        </div>
+        
+        <div>
+            <button type="submit" class="btn">Create Folder</button>
+            <a href="/" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+    
+    <h2>Existing Folders</h2>
+    <ul style="list-style: none; padding: 0; margin-top: 1rem;">
+        {% for folder in folders %}
+            <li style="padding: 0.5rem; background: #f8f9fa; margin-bottom: 0.5rem; border-radius: 5px;">
+                📁 {{ folder }}
+            </li>
+        {% endfor %}
+    </ul>
+{% endblock %}

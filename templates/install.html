@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Install Notes App{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 0 auto; text-align: center;">
+    <h1>📱 Install Notes App</h1>
+    
+    <div style="background: #f8f9fa; padding: 2rem; border-radius: 10px; margin: 2rem 0;">
+        <h3>For Android (Chrome):</h3>
+        <ol style="text-align: left; margin: 1rem 0; padding-left: 1.5rem;">
+            <li>Open Chrome browser</li>
+            <li>Tap the menu (⋮) in top right</li>
+            <li>Select "Add to Home screen" or "Install app"</li>
+            <li>Confirm the installation</li>
+        </ol>
+        
+        <h3>For iOS (Safari):</h3>
+        <ol style="text-align: left; margin: 1rem 0; padding-left: 1.5rem;">
+            <li>Open Safari browser</li>
+            <li>Tap the share button (□ with ↑)</li>
+            <li>Scroll down and tap "Add to Home Screen"</li>
+            <li>Tap "Add" in top right</li>
+        </ol>
+    </div>
+    
+    <div style="margin: 2rem 0;">
+        <button onclick="installApp()" class="btn" style="font-size: 1.25rem; padding: 1rem 2rem;">
+            📲 Install Now
+        </button>
+    </div>
+    
+    <div style="color: #666; margin-top: 3rem;">
+        <p><strong>Benefits of installing:</strong></p>
+        <ul style="text-align: left; display: inline-block;">
+            <li>Works offline</li>
+            <li>No browser address bar</li>
+            <li>Faster loading</li>
+            <li>Push notifications</li>
+            <li>App-like experience</li>
+        </ul>
+    </div>
+</div>
+
+<script>
+let deferredPrompt;
+
+window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+});
+
+async function installApp() {
+    if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        if (outcome === 'accepted') {
+            window.location.href = '/';
+        }
+    } else {
+        alert('Install option not available. Please use browser menu to install.');
+    }
+}
+
+// Check if already installed
+if (window.matchMedia('(display-mode: standalone)').matches) {
+    document.querySelector('h1').textContent = '📱 Already Installed!';
+    document.querySelector('button').style.display = 'none';
+}
+</script>
+{% endblock %}

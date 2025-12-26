@@ -1,0 +1,70 @@
+/* Mobile-first responsive design */
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+    
+    .nav-links {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .folder-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .main-content {
+        padding: 1rem;
+        margin-top: 1rem;
+    }
+    
+    .note-actions {
+        flex-wrap: wrap;
+    }
+    
+    .note-actions .btn {
+        flex: 1;
+        min-width: 45%;
+        margin-bottom: 0.5rem;
+    }
+}
+
+/* PWA specific styles */
+@media (display-mode: standalone) {
+    body {
+        padding-top: env(safe-area-inset-top);
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+    
+    header {
+        padding-top: env(safe-area-inset-top);
+    }
+}
+
+/* Touch-friendly elements */
+.btn, .folder-card, .note-item {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+/* Loading states */
+.loading {
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+/* Swipe gestures for mobile */
+@media (hover: none) and (pointer: coarse) {
+    .note-item {
+        padding-right: 60px;
+        position: relative;
+    }
+    
+    .swipe-actions {
+        position: absolute;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        display: flex;
+    }
+}

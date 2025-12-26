@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Offline - Notes App{% endblock %}
+
+{% block content %}
+<div style="text-align: center; padding: 4rem 2rem;">
+    <div style="font-size: 4rem; margin-bottom: 2rem;">📶</div>
+    <h1>You're Offline</h1>
+    <p style="font-size: 1.25rem; margin: 2rem 0; color: #666;">
+        Don't worry! You can still view your previously loaded notes.
+    </p>
+    <div style="max-width: 400px; margin: 0 auto; padding: 2rem; background: #f8f9fa; border-radius: 10px;">
+        <h3>Available Actions:</h3>
+        <ul style="text-align: left; margin-top: 1rem;">
+            <li>View cached notes</li>
+            <li>Browse previously loaded folders</li>
+            <li>Edit notes (will sync when online)</li>
+            <li>Create notes locally</li>
+        </ul>
+    </div>
+    <div style="margin-top: 3rem;">
+        <button onclick="window.location.reload()" class="btn" style="margin-right: 1rem;">
+            Try to Reconnect
+        </button>
+        <button onclick="window.history.back()" class="btn btn-secondary">
+            Go Back
+        </button>
+    </div>
+</div>
+
+<script>
+// Try to reload when connection is restored
+window.addEventListener('online', () => {
+    const notification = document.createElement('div');
+    notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: #4CAF50;
+        color: white;
+        padding: 1rem 2rem;
+        border-radius: 5px;
+        z-index: 1000;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    `;
+    notification.textContent = 'Connection restored! Syncing notes...';
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+        notification.remove();
+        window.location.reload();
+    }, 3000);
+});
+</script>
+{% endblock %}

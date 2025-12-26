@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Create New Note - Notes App{% endblock %}
+
+{% block content %}
+    <h1>Create New Note</h1>
+    
+    <form method="POST" action="/create">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 2rem 0;">
+            <div>
+                <label for="title" style="display: block; margin-bottom: 0.5rem; font-weight: bold;">Note Title:</label>
+                <input type="text" id="title" name="title" required placeholder="Enter note title">
+            </div>
+            
+            <div>
+                <label for="folder" style="display: block; margin-bottom: 0.5rem; font-weight: bold;">Select Folder:</label>
+                <select id="folder" name="folder" required>
+                    {% for folder in folders %}
+                        <option value="{{ folder }}">{{ folder|title }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+        
+        <label for="content" style="display: block; margin-bottom: 0.5rem; font-weight: bold;">Note Content:</label>
+        <textarea id="content" name="content" placeholder="Write your note here..." rows="15"></textarea>
+        
+        <div style="margin-top: 2rem;">
+            <button type="submit" class="btn">Save Note</button>
+            <a href="/" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+{% endblock %}

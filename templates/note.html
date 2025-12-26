@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }} - Notes App{% endblock %}
+
+{% block content %}
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h1>{{ title }}</h1>
+        <div>
+            <span class="note-count">In folder: {{ folder_name }}</span>
+        </div>
+    </div>
+    
+    <div style="background: #f8f9fa; padding: 2rem; border-radius: 8px; margin-bottom: 2rem;">
+        <pre style="white-space: pre-wrap; font-family: inherit; font-size: 1rem; line-height: 1.6;">{{ content }}</pre>
+    </div>
+    
+    <div class="note-actions">
+        <a href="/edit/{{ folder_name }}/{{ filename }}" class="btn">Edit Note</a>
+        <form action="/delete/{{ folder_name }}/{{ filename }}" method="POST" style="display: inline;">
+            <button type="submit" class="btn btn-danger" onclick="return confirm('Delete this note?')">
+                Delete Note
+            </button>
+        </form>
+        <a href="/download/{{ folder_name }}/{{ filename }}" class="btn">Download (.txt)</a>
+        <a href="/folder/{{ folder_name }}" class="btn btn-secondary">← Back to Folder</a>
+    </div>
+{% endblock %}

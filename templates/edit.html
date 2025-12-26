@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Edit {{ title }} - Notes App{% endblock %}
+
+{% block content %}
+    <h1>Edit Note: {{ title }}</h1>
+    
+    <form method="POST" action="/edit/{{ folder_name }}/{{ filename }}">
+        <div style="margin: 2rem 0;">
+            <p><strong>Folder:</strong> {{ folder_name }}</p>
+            <p><strong>File:</strong> {{ filename }}</p>
+        </div>
+        
+        <label for="content" style="display: block; margin-bottom: 0.5rem; font-weight: bold;">Note Content:</label>
+        <textarea id="content" name="content" rows="15">{{ content }}</textarea>
+        
+        <div style="margin-top: 2rem;">
+            <button type="submit" class="btn">Update Note</button>
+            <a href="/note/{{ folder_name }}/{{ filename }}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+{% endblock %}

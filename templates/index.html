@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Notes App{% endblock %}
+
+{% block content %}
+    <h1>Welcome to Your Notes App</h1>
+    <p>Organize your notes in folders. Each note is saved as a separate .txt file.</p>
+    
+    <div style="margin: 2rem 0;">
+        <a href="/create" class="btn">Create New Note</a>
+        <a href="/create-folder" class="btn btn-secondary">Create New Folder</a>
+    </div>
+    
+    <h2>Your Folders</h2>
+    
+    {% if folders %}
+        <div class="folder-grid">
+            {% for folder in folders %}
+                <a href="/folder/{{ folder }}" class="folder-card">
+                    <h3>📁 {{ folder|title }}</h3>
+                    <p>{{ folder_stats.get(folder, 0) }} notes</p>
+                    <span class="note-count">{{ folder_stats.get(folder, 0) }} notes</span>
+                </a>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>No folders created yet. Create your first folder!</p>
+    {% endif %}
+{% endblock %}
